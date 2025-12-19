@@ -1,29 +1,27 @@
-import React, { Component } from 'react';
-import { Redirect } from 'react-router-dom';
-import { connect } from 'react-redux';
+import React, { PureComponent } from "react";
+import { Redirect } from "react-router-dom";
+import { connect } from "react-redux";
+import PropTypes from "prop-types";
 
-class Home extends Component {
+class Home extends PureComponent {
+  render() {
+    const { isLoggedIn } = this.props;
 
-    render() {
-        const { isLoggedIn } = this.props;
-        let linkToRedirect = isLoggedIn ? '/system/user-manage' : '/login';
+    // Fallback safety: if auth state is undefined
+    if (isLoggedIn === undefined) return null;
 
-        return (
-            <Redirect to={linkToRedirect} />
-        );
-    }
+    const redirectPath = isLoggedIn ? "/system/user-manage" : "/login";
 
+    return <Redirect to={redirectPath} />;
+  }
 }
 
-const mapStateToProps = state => {
-    return {
-        isLoggedIn: state.admin.isLoggedIn
-    };
+Home.propTypes = {
+  isLoggedIn: PropTypes.bool,
 };
 
-const mapDispatchToProps = dispatch => {
-    return {
-    };
-};
+const mapStateToProps = (state) => ({
+  isLoggedIn: state?.admin?.isLoggedIn,
+});
 
-export default connect(mapStateToProps, mapDispatchToProps)(Home);
+export default connect(mapStateToProps)(Home);
